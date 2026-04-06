@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Momentum OS is a clean task tracking and productivity analytics dashboard with reflection prompts and progress graphs."
+    />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#f3ede2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Momentum OS | Task Tracking & Reflection" />
+    <meta
+      property="og:description"
+      content="Track tasks, measure focus, and reflect on what you did well, where you struggled, and what to improve next."
+    />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Momentum OS | Task Tracking & Reflection</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="app-page app-page--tasks">
+    <div class="page-shell">
+      <div class="backdrop backdrop-a"></div>
+      <div class="backdrop backdrop-b"></div>
+
+      <header class="site-header">
+        <a class="brand" href="./index.html">
+          <img class="brand-mark" src="./icon.svg" alt="Momentum OS" />
+          <span>Momentum OS</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link is-active" href="./index.html">
+            <svg class="nav-link__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 6.5h14M5 12h14M5 17.5h9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+            </svg>
+            <span>Task Desk</span>
+          </a>
+          <a class="nav-link" href="./workout.html">
+            <svg class="nav-link__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 9v6M17 9v6M4.5 10.5v3M19.5 10.5v3M9.5 7v10M14.5 7v10M7 12h10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+            </svg>
+            <span>Workout Lab</span>
+          </a>
+        </nav>
+      </header>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Task Tracking + Productivity Analytics</p>
+          <h1>Build momentum with clear plans and honest reflection.</h1>
+          <p class="hero-text">
+            Organize your day, monitor your focus, and keep a simple reflection
+            practice around what worked, where you struggled, and what needs to improve next.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#taskForm">Start Planning</a>
+            <a class="button button-ghost" href="./workout.html">Open Workout Lab</a>
+            <button id="clearDataButton" class="button button-secondary" type="button">Clear Task Data</button>
+          </div>
+        </div>
+
+        <section class="hero-score card">
+          <p class="card-label">Productivity Pulse</p>
+          <div class="score-ring">
+            <div class="score-ring__value">
+              <span id="productivityScore">0</span>
+              <small>/100</small>
+            </div>
+          </div>
+          <p id="productivityMessage" class="score-message">
+            Add a few tasks to unlock your analytics snapshot.
+          </p>
+        </section>
+      </header>
+
+      <main class="dashboard">
+        <section class="stats-grid">
+          <article class="stat-card card">
+            <p class="card-label">Active Tasks</p>
+            <h2 id="activeTasksValue">0</h2>
+            <p id="activeTasksNote" class="stat-note">No tasks yet.</p>
+          </article>
+          <article class="stat-card card">
+            <p class="card-label">Completion Rate</p>
+            <h2 id="completionRateValue">0%</h2>
+            <p id="completionRateNote" class="stat-note">Your finished-task ratio appears here.</p>
+          </article>
+          <article class="stat-card card">
+            <p class="card-label">Planned Focus</p>
+            <h2 id="focusHoursValue">0h</h2>
+            <p id="focusHoursNote" class="stat-note">Estimated focus hours from all tasks.</p>
+          </article>
+          <article class="stat-card card">
+            <p class="card-label">Overdue</p>
+            <h2 id="overdueValue">0</h2>
+            <p id="overdueNote" class="stat-note">Tasks past their due date show here.</p>
+          </article>
+          <article class="stat-card card">
+            <p class="card-label">Productive Weeks</p>
+            <h2 id="productiveWeeksValue">0</h2>
+            <p id="productiveWeeksNote" class="stat-note">Weeks with completed tasks show here.</p>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="card panel task-form-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow eyebrow-small">Capture</p>
+                <h3>New Task</h3>
+              </div>
+              <span class="panel-chip">Saved locally</span>
+            </div>
+
+            <form id="taskForm" class="task-form">
+              <label>
+                Task title
+                <input id="taskTitle" name="taskTitle" type="text" maxlength="80" placeholder="Ship landing page redesign" required />
+              </label>
+
+              <div class="form-row">
+                <label>
+                  Category
+                  <input id="taskCategory" name="taskCategory" type="text" maxlength="40" placeholder="Work, Study, Health..." required />
+                </label>
+                <label>
+                  Priority
+                  <select id="taskPriority" name="taskPriority">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>
+                  Status
+                  <select id="taskStatus" name="taskStatus">
+                    <option value="planned" selected>Planned</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="done">Done</option>
+                  </select>
+                </label>
+                <label>
+                  Focus minutes
+                  <input id="taskFocus" name="taskFocus" type="number" min="0" max="600" step="15" value="60" />
+                </label>
+              </div>
+
+              <label>
+                Due date
+                <input id="taskDueDate" name="taskDueDate" type="date" />
+              </label>
+
+              <label>
+                Notes
+                <textarea id="taskNotes" name="taskNotes" rows="4" maxlength="240" placeholder="What matters most for this task?"></textarea>
+              </label>
+
+              <button class="button button-primary" type="submit">Add Task</button>
+            </form>
+          </article>
+
+          <article class="card panel task-board-panel">
+            <div class="panel-heading panel-heading--wrap">
+              <div>
+                <p class="eyebrow eyebrow-small">Execution</p>
+                <h3>Task Board</h3>
+              </div>
+              <div class="filter-group" role="tablist" aria-label="Task filters">
+                <button class="filter-chip is-active" type="button" data-filter="all">All</button>
+                <button class="filter-chip" type="button" data-filter="planned">Planned</button>
+                <button class="filter-chip" type="button" data-filter="in-progress">In Progress</button>
+                <button class="filter-chip" type="button" data-filter="done">Done</button>
+                <button class="filter-chip" type="button" data-filter="overdue">Overdue</button>
+              </div>
+            </div>
+
+            <div id="taskList" class="task-list" aria-live="polite"></div>
+          </article>
+
+          <article class="card panel reflection-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow eyebrow-small">Reflection</p>
+                <h3>Review Your Day</h3>
+              </div>
+              <span id="reflectionStamp" class="panel-chip">Not saved yet</span>
+            </div>
+
+            <form id="reflectionForm" class="reflection-form">
+              <label>
+                What did I do well?
+                <textarea id="reflectionStrength" rows="4" maxlength="320" placeholder="Capture your wins, consistency, and good decisions."></textarea>
+              </label>
+              <label>
+                Where did I fall short?
+                <textarea id="reflectionSetback" rows="4" maxlength="320" placeholder="Be honest about friction, delay, or distraction."></textarea>
+              </label>
+              <label>
+                What do I need to improve next?
+                <textarea id="reflectionImprove" rows="4" maxlength="320" placeholder="Name one or two specific improvements for tomorrow."></textarea>
+              </label>
+              <button class="button button-primary" type="submit">Save Reflection</button>
+            </form>
+
+            <div class="insight-box">
+              <p class="card-label">Coach Notes</p>
+              <ul id="insightList" class="insight-list"></ul>
+            </div>
+          </article>
+        </section>
+
+        <section class="analytics-grid">
+          <article class="card panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow eyebrow-small">Weekly View</p>
+                <h3>7-Day Productivity</h3>
+              </div>
+              <span class="panel-chip">Last week</span>
+            </div>
+            <div id="weeklyChart" class="weekly-chart"></div>
+          </article>
+
+          <article class="card panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow eyebrow-small">Monthly View</p>
+                <h3>6-Month Momentum</h3>
+              </div>
+              <span class="panel-chip">Completed tasks</span>
+            </div>
+            <div id="monthlyChart" class="weekly-chart"></div>
+          </article>
+
+          <article class="card panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow eyebrow-small">Focus Split</p>
+                <h3>Category Investment</h3>
+              </div>
+              <span class="panel-chip">By planned minutes</span>
+            </div>
+            <div id="categoryChart" class="category-chart"></div>
+          </article>
+
+          <article class="card panel status-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow eyebrow-small">Balance</p>
+                <h3>Status Distribution</h3>
+              </div>
+              <span class="panel-chip">Live view</span>
+            </div>
+            <div class="status-ring-wrap">
+              <div id="statusRing" class="status-ring"></div>
+              <div id="statusLegend" class="status-legend"></div>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+
+    <template id="taskCardTemplate">
+      <article class="task-card">
+        <div class="task-card__top">
+          <div>
+            <p class="task-card__category"></p>
+            <h4 class="task-card__title"></h4>
+          </div>
+          <span class="task-card__priority"></span>
+        </div>
+
+        <p class="task-card__notes"></p>
+
+        <dl class="task-meta">
+          <div>
+            <dt>Status</dt>
+            <dd class="task-meta__status"></dd>
+          </div>
+          <div>
+            <dt>Due</dt>
+            <dd class="task-meta__due"></dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd class="task-meta__focus"></dd>
+          </div>
+        </dl>
+
+        <div class="task-card__actions">
+          <label class="task-select-label">
+            <span>Update</span>
+            <select class="task-status-select">
+              <option value="planned">Planned</option>
+              <option value="in-progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <button class="button button-small button-primary mark-done-button" type="button">Complete</button>
+          <button class="button button-small button-ghost delete-button" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./tasks.js"></script>
+  </body>
+</html>

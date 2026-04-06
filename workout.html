@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Momentum OS Workout Lab helps you track pushups, squats, pull ups, workout duration, progress charts, and session reflections."
+    />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#f3ede2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Momentum OS | Workout Lab" />
+    <meta
+      property="og:description"
+      content="Track workout reps, session duration, improvement charts, and post-workout reflection in a clean focused space."
+    />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Momentum OS | Workout Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="app-page app-page--workout">
+    <div class="page-shell">
+      <div class="backdrop backdrop-a"></div>
+      <div class="backdrop backdrop-b"></div>
+
+      <header class="site-header">
+        <a class="brand" href="./index.html">
+          <img class="brand-mark" src="./icon.svg" alt="Momentum OS" />
+          <span>Momentum OS</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="./index.html">
+            <svg class="nav-link__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 6.5h14M5 12h14M5 17.5h9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+            </svg>
+            <span>Task Desk</span>
+          </a>
+          <a class="nav-link is-active" href="./workout.html">
+            <svg class="nav-link__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 9v6M17 9v6M4.5 10.5v3M19.5 10.5v3M9.5 7v10M14.5 7v10M7 12h10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+            </svg>
+            <span>Workout Lab</span>
+          </a>
+        </nav>
+      </header>
+
+      <header class="hero">
+        <div class="hero-copy hero-copy--workout">
+          <p class="eyebrow">Workout Tracking + Progress Graphs</p>
+          <h1>Train clean, measure every rep, and reflect after each session.</h1>
+          <p class="hero-text">
+            Keep your pushups, squats, pull ups, duration, and workout notes in one focused page
+            built for progression instead of clutter.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#workoutForm">Log Workout</a>
+            <a class="button button-ghost" href="./index.html">Back To Task Desk</a>
+            <button id="clearWorkoutButton" class="button button-secondary" type="button">Clear Workout Data</button>
+          </div>
+        </div>
+
+        <section class="workout-showcase card">
+          <p class="card-label">Workout Focus</p>
+          <div class="showcase-grid">
+            <article class="showcase-tile">
+              <span class="showcase-tile__emoji">💪</span>
+              <strong>Pushups</strong>
+              <span>Track strength endurance</span>
+            </article>
+            <article class="showcase-tile">
+              <span class="showcase-tile__emoji">🦵</span>
+              <strong>Squats</strong>
+              <span>Measure lower-body volume</span>
+            </article>
+            <article class="showcase-tile">
+              <span class="showcase-tile__emoji">🧗</span>
+              <strong>Pull ups</strong>
+              <span>Watch upper-body progress</span>
+            </article>
+            <article class="showcase-tile">
+              <span class="showcase-tile__emoji">⏱️</span>
+              <strong>Duration</strong>
+              <span>Keep session time visible</span>
+            </article>
+          </div>
+          <p class="showcase-note">Your charts and latest reflection update every time you save a session.</p>
+        </section>
+      </header>
+
+      <main class="dashboard">
+        <section class="workout-zone">
+          <section class="workout-stats-grid">
+            <article class="stat-card card">
+              <p class="card-label">Workout Sessions</p>
+              <h2 id="workoutSessionsValue">0</h2>
+              <p id="workoutSessionsNote" class="stat-note">No sessions logged yet.</p>
+            </article>
+            <article class="stat-card card">
+              <p class="card-label">Best Pushups</p>
+              <h2 id="workoutBestPushupsValue">0</h2>
+              <p id="workoutBestPushupsNote" class="stat-note">Your strongest pushup session appears here.</p>
+            </article>
+            <article class="stat-card card">
+              <p class="card-label">Total Reps</p>
+              <h2 id="workoutTotalRepsValue">0</h2>
+              <p id="workoutTotalRepsNote" class="stat-note">Pushups, squats, and pull ups combined.</p>
+            </article>
+            <article class="stat-card card">
+              <p class="card-label">Average Duration</p>
+              <h2 id="workoutAvgDurationValue">0m</h2>
+              <p id="workoutAvgDurationNote" class="stat-note">Average minutes per session.</p>
+            </article>
+          </section>
+
+          <section class="workout-grid">
+            <article class="card panel workout-form-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow eyebrow-small">Session Log</p>
+                  <h3>Workout Entry</h3>
+                </div>
+                <span class="panel-chip">Strength + duration</span>
+              </div>
+
+              <form id="workoutForm" class="task-form">
+                <label>
+                  Workout date
+                  <input id="workoutDate" name="workoutDate" type="date" required />
+                </label>
+
+                <div class="form-row form-row--triple">
+                  <label>
+                    Pushups
+                    <input id="workoutPushups" name="workoutPushups" type="number" min="0" max="1000" value="0" required />
+                  </label>
+                  <label>
+                    Squats
+                    <input id="workoutSquats" name="workoutSquats" type="number" min="0" max="2000" value="0" required />
+                  </label>
+                  <label>
+                    Pull ups
+                    <input id="workoutPullUps" name="workoutPullUps" type="number" min="0" max="500" value="0" required />
+                  </label>
+                </div>
+
+                <label>
+                  Workout duration (minutes)
+                  <input id="workoutDuration" name="workoutDuration" type="number" min="1" max="600" value="30" required />
+                </label>
+
+                <label>
+                  Workout reflection
+                  <textarea id="workoutReflection" name="workoutReflection" rows="4" maxlength="320" placeholder="How did the session feel? What felt strong today?"></textarea>
+                </label>
+
+                <label>
+                  Next improvement focus
+                  <textarea id="workoutImprove" name="workoutImprove" rows="4" maxlength="320" placeholder="What should improve in the next workout?"></textarea>
+                </label>
+
+                <button class="button button-primary" type="submit">Save Workout Session</button>
+              </form>
+            </article>
+
+            <article class="card panel workout-history-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow eyebrow-small">History</p>
+                  <h3>Workout Log</h3>
+                </div>
+                <span class="panel-chip">Latest first</span>
+              </div>
+
+              <div id="workoutList" class="task-list" aria-live="polite"></div>
+            </article>
+
+            <article class="card panel workout-reflection-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow eyebrow-small">Reflection</p>
+                  <h3>Latest Workout Notes</h3>
+                </div>
+                <span id="workoutReflectionStamp" class="panel-chip">No session logged yet</span>
+              </div>
+
+              <div class="workout-reflection-box">
+                <p class="card-label">Latest Reflection</p>
+                <p id="latestWorkoutReflection" class="workout-reflection-text">
+                  Your latest workout reflection will appear here.
+                </p>
+              </div>
+
+              <div class="workout-reflection-box">
+                <p class="card-label">Next Improvement Target</p>
+                <p id="latestWorkoutImprove" class="workout-reflection-text">
+                  Log a session and note what you want to improve next.
+                </p>
+              </div>
+
+              <div class="insight-box">
+                <p class="card-label">Coach Notes</p>
+                <ul id="workoutInsightList" class="insight-list"></ul>
+              </div>
+            </article>
+          </section>
+
+          <section class="workout-analytics-grid">
+            <article class="card panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow eyebrow-small">Improvement Chart</p>
+                  <h3>Reps Progress</h3>
+                </div>
+                <span class="panel-chip">Last 6 sessions</span>
+              </div>
+              <div id="workoutRepsChart" class="workout-reps-chart"></div>
+            </article>
+
+            <article class="card panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow eyebrow-small">Session Time</p>
+                  <h3>Duration Trend</h3>
+                </div>
+                <span class="panel-chip">Minutes per session</span>
+              </div>
+              <div id="workoutDurationChart" class="weekly-chart"></div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="workoutCardTemplate">
+      <article class="task-card workout-card">
+        <div class="task-card__top">
+          <div>
+            <p class="task-card__category workout-card__date"></p>
+            <h4 class="task-card__title workout-card__title"></h4>
+          </div>
+          <button class="button button-small button-ghost workout-delete-button" type="button">Delete</button>
+        </div>
+
+        <dl class="task-meta workout-meta">
+          <div>
+            <dt>Pushups</dt>
+            <dd class="workout-pushups"></dd>
+          </div>
+          <div>
+            <dt>Squats</dt>
+            <dd class="workout-squats"></dd>
+          </div>
+          <div>
+            <dt>Pull ups</dt>
+            <dd class="workout-pullups"></dd>
+          </div>
+          <div>
+            <dt>Duration</dt>
+            <dd class="workout-duration"></dd>
+          </div>
+        </dl>
+
+        <p class="task-card__notes workout-card__reflection"></p>
+      </article>
+    </template>
+
+    <script src="./workouts.js"></script>
+  </body>
+</html>
